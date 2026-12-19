@@ -11,71 +11,89 @@
       max-width: 500px;
       margin: 40px auto;
       padding: 20px;
+      text-align: center;
     }
-    input, button, textarea {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0;
+    button {
+      padding: 14px 20px;
+      margin: 8px;
+      font-size: 16px;
+      cursor: pointer;
     }
-    textarea { height: 110px; }
+    #status {
+      margin-top: 20px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
-  <h2>Авторизация VK</h2>
-  <p>Введите ID приложения VK:</p>
-  <input id="appId" type="number" placeholder="ID приложения">
+  <h2>Авторизация ВКонтакте</h2>
+  <p>Нажми кнопку, чтобы запросить доступ к стене.</p>
 
-  <button id="auth">Получить разрешение wall</button>
+  <button id="authButton">Получить доступ wall</button>
+  <button id="copyButton" disabled>Скопировать токен</button>
 
-  <p id="status">Ожидание авторизации</p>
-  <textarea id="token" placeholder="Токен появится здесь после авторизации" readonly></textarea>
-  <button id="copy" hidden>Скопировать токен</button>
+  <div id="status">Ожидание авторизации.</div>
 
   <script>
+    const APP_ID = 54953108;
+    let accessToken = null;
+
     const status = document.getElementById('status');
-    const tokenField = document.getElementById('token');
-    const copyButton = document.getElementById('copy');
+    const authButton = document.getElementById('authButton');
+    const copyButton = document.getElementById('copyButton');
 
     vkBridge.send('VKWebAppInit')
-      .then(() => status.textContent = 'VK Bridge подключён')
-      .catch(() => status.textContent = 'Откройте страницу внутри VK');
+      .then(() => {
+        status.textContent = 'VK Bridge подключён. Можно запрашивать доступ.';
+      })
+      .catch(() => {
+        status.textContent = 'Открой страницу внутри приложения ВКонтакте.';
+      });
 
-    document.getElementById('auth').onclick = async () => {
-      const appId = Number(document.getElementById('appId').value);
-
-      if (!appId) {
-        status.textContent = 'Укажите ID приложения';
-        return;
-      }
-
-      status.textContent = 'Ожидаем подтверждения VK...';
-      tokenField.value = '';
-      copyButton.hidden = true;
+    authButton.addEventListener('click', async () => {
+      authButton.disabled = true;
+      status.textContent = 'Ожидаем подтверждения ВКонтакте...';
 
       try {
         const result = await vkBridge.send('VKWebAppGetAuthToken', {
-          app_id: appId,
+          app_id: APP_ID,
           scope: 'wall'
         });
 
-        if (!result.access_token) {
-          throw new Error('VK не вернул токен');
+        accessToken = result.access_token;
+
+        if (!accessToken) {
+          throw new Error('Токен не получен');
         }
 
-        tokenField.value = result.access_token;
-        copyButton.hidden = false;
-        status.textContent = 'Токен получен. Проверьте разрешение wall.';
-      } catch (error) {
-        status.textContent = 'Ошибка авторизации: ' +
-          (error.error_data?.error_msg || error.message || 'неизвестная ошибка');
-      }
-    };
+        copyButton.disabled = false;
+        status.textContent =
+          'Авторизация выполнена. Полученный доступ: ' +
+          (result.scope || 'не указан') +
+          '. Нажми «Скопировать токен».';
 
-    copyButton.onclick = async () => {
-      await navigator.clipboard.writeText(tokenField.value);
-      status.textContent = 'Токен скопирован. Не отправляйте его никому.';
-    };
+      } catch (error) {
+        accessToken = null;
+        copyButton.disabled = true;
+        status.textContent =
+          'Не удалось получить доступ. Проверь разрешения приложения и попробуй ещё раз.';
+      } finally {
+        authButton.disabled = false;
+      }
+    });
+
+    copyButton.addEventListener('click', async () => {
+      if (!accessToken) return;
+
+      try {
+        await navigator.clipboard.writeText(accessToken);
+        status.textContent =
+          'Токен скопирован в буфер обмена. Не отправляй его никому и не публикуй.';
+      } catch {
+        status.textContent =
+          'Не удалось скопировать токен. Попробуй открыть страницу в другом браузере.';
+      }
+    });
   </script>
 </body>
 </html>

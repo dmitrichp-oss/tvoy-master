@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Авторизация VK</title>
+  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    input, button, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+    }
+    textarea { height: 110px; }
+  </style>
+</head>
+<body>
+  <h2>Авторизация VK</h2>
+  <p>Введите ID приложения VK:</p>
+  <input id="appId" type="number" placeholder="ID приложения">
+
+  <button id="auth">Получить разрешение wall</button>
+
+  <p id="status">Ожидание авторизации</p>
+  <textarea id="token" placeholder="Токен появится здесь после авторизации" readonly></textarea>
+  <button id="copy" hidden>Скопировать токен</button>
+
+  <script>
+    const status = document.getElementById('status');
+    const tokenField = document.getElementById('token');
+    const copyButton = document.getElementById('copy');
+
+    vkBridge.send('VKWebAppInit')
+      .then(() => status.textContent = 'VK Bridge подключён')
+      .catch(() => status.textContent = 'Откройте страницу внутри VK');
+
+    document.getElementById('auth').onclick = async () => {
+      const appId = Number(document.getElementById('appId').value);
+
+      if (!appId) {
+        status.textContent = 'Укажите ID приложения';
+        return;
+      }
+
+      status.textContent = 'Ожидаем подтверждения VK...';
+      tokenField.value = '';
+      copyButton.hidden = true;
+
+      try {
+        const result = await vkBridge.send('VKWebAppGetAuthToken', {
+          app_id: appId,
+          scope: 'wall'
+        });
+
+        if (!result.access_token) {
+          throw new Error('VK не вернул токен');
+        }
+
+        tokenField.value = result.access_token;
+        copyButton.hidden = false;
+        status.textContent = 'Токен получен. Проверьте разрешение wall.';
+      } catch (error) {
+        status.textContent = 'Ошибка авторизации: ' +
+          (error.error_data?.error_msg || error.message || 'неизвестная ошибка');
+      }
+    };
+
+    copyButton.onclick = async () => {
+      await navigator.clipboard.writeText(tokenField.value);
+      status.textContent = 'Токен скопирован. Не отправляйте его никому.';
+    };
+  </script>
+</body>
+</html>

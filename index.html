@@ -83,17 +83,33 @@
     });
 
     copyButton.addEventListener('click', async () => {
-      if (!accessToken) return;
+  if (!accessToken) return;
 
-      try {
-        await navigator.clipboard.writeText(accessToken);
-        status.textContent =
-          'Токен скопирован в буфер обмена. Не отправляй его никому и не публикуй.';
-      } catch {
-        status.textContent =
-          'Не удалось скопировать токен. Попробуй открыть страницу в другом браузере.';
-      }
-    });
+  const area = document.createElement('textarea');
+  area.value = accessToken;
+  area.readOnly = true;
+  area.style.width = '100%';
+  area.style.height = '100px';
+  area.style.marginTop = '15px';
+
+  document.body.appendChild(area);
+  area.focus();
+  area.select();
+
+  try {
+    const copied = document.execCommand('copy');
+
+    if (copied) {
+      status.textContent = 'Токен скопирован. Не отправляй его никому.';
+    } else {
+      status.textContent =
+        'Выдели текст ниже и скопируй его вручную.';
+    }
+  } catch {
+    status.textContent =
+      'Выдели текст ниже и скопируй его вручную.';
+  }
+});
   </script>
 </body>
 </html>

@@ -1,115 +1,278 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Авторизация VK</title>
-  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="Твой мастер — бытовой ремонт в Липецке. Сантехника, электрика, сборка мебели и помощь по дому.">
+  <title>Твой мастер — Липецк | Мастер на час</title>
+
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: Arial, sans-serif;
-      max-width: 500px;
-      margin: 40px auto;
-      padding: 20px;
+      color: #fff;
+      background: #10243a;
+      line-height: 1.6;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: .5;
+      background-image:
+        radial-gradient(3px 3px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 80px 120px, white, transparent),
+        radial-gradient(3px 3px at 150px 70px, white, transparent),
+        radial-gradient(2px 2px at 220px 180px, white, transparent);
+      background-size: 250px 250px;
+      animation: snow 12s linear infinite;
+    }
+
+    @keyframes snow {
+      from { background-position: 0 0; }
+      to { background-position: 0 250px; }
+    }
+
+    header {
+      padding: 24px 20px;
+      text-align: center;
+      background: #0b1b2c;
+      border-bottom: 1px solid #d6b66b;
+    }
+
+    .logo {
+      color: #f2d48a;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    header p {
+      color: #cbd6e1;
+      font-size: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 20px 75px;
+      background:
+        radial-gradient(ellipse at top, #315575, transparent 65%),
+        linear-gradient(160deg, #10243a, #173b55);
+    }
+
+    .hero .greeting {
+      color: #f2d48a;
+      font-size: 17px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 7vw, 58px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: #dce6ef;
+      font-size: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 28px;
+      border-radius: 30px;
+      background: #e7c779;
+      color: #17283a;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: #f7dfa1;
+      transform: translateY(-2px);
+    }
+
+    section {
+      max-width: 1050px;
+      margin: auto;
+      padding: 65px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 35px;
+      color: #f2d48a;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .service {
+      padding: 25px;
+      background: #1b3852;
+      border: 1px solid #38536b;
+      border-radius: 16px;
       text-align: center;
     }
-    button {
-      padding: 14px 20px;
-      margin: 8px;
-      font-size: 16px;
-      cursor: pointer;
+
+    .service .emoji {
+      font-size: 36px;
+      margin-bottom: 10px;
     }
-    #status {
-      margin-top: 20px;
-      line-height: 1.5;
+
+    .service h3 {
+      color: #f2d48a;
+      margin-bottom: 8px;
+    }
+
+    .service p {
+      color: #d0dce7;
+      font-size: 14px;
+    }
+
+    .about {
+      text-align: center;
+      background: #0b1b2c;
+      border-radius: 20px;
+      padding: 35px 25px;
+    }
+
+    .about p {
+      max-width: 650px;
+      margin: auto;
+      color: #d0dce7;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      margin-bottom: 25px;
+      color: #d0dce7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #aebdca;
+      background: #091725;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 65px 18px;
+      }
+
+      section {
+        padding: 45px 18px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <h2>Авторизация ВКонтакте</h2>
-  <p>Нажми кнопку, чтобы запросить доступ к стене.</p>
+  <div class="snow"></div>
 
-  <button id="authButton">Получить доступ wall</button>
-  <button id="copyButton" disabled>Скопировать токен</button>
+  <header>
+    <div class="logo">🎄 ТВОЙ МАСТЕР</div>
+    <p>Мастер на час · Липецк</p>
+  </header>
 
-  <div id="status">Ожидание авторизации.</div>
+  <main>
+    <div class="hero">
+      <div class="greeting">✨ С наступающим Новым годом! ✨</div>
+      <h1>Домашние дела?<br>Поможем решить!</h1>
+      <p>
+        Бытовой ремонт, установка и помощь по дому.
+        Когда нужен мастер — вы знаете, куда обратиться.
+      </p>
+      <a class="button" href="https://vk.com/lip_mnch" target="_blank" rel="noopener">
+        Написать мастеру
+      </a>
+    </div>
 
-  <script>
-    const APP_ID = 54953108;
-    let accessToken = null;
+    <section>
+      <h2>Чем можем помочь?</h2>
 
-    const status = document.getElementById('status');
-    const authButton = document.getElementById('authButton');
-    const copyButton = document.getElementById('copyButton');
+      <div class="services">
+        <div class="service">
+          <div class="emoji">🔧</div>
+          <h3>Сантехника</h3>
+          <p>Смесители, краны, раковины, устранение протечек и засоров.</p>
+        </div>
 
-    vkBridge.send('VKWebAppInit')
-      .then(() => {
-        status.textContent = 'VK Bridge подключён. Можно запрашивать доступ.';
-      })
-      .catch(() => {
-        status.textContent = 'Открой страницу внутри приложения ВКонтакте.';
-      });
+        <div class="service">
+          <div class="emoji">💡</div>
+          <h3>Электрика</h3>
+          <p>Розетки, выключатели, светильники и другие электромонтажные работы.</p>
+        </div>
 
-    authButton.addEventListener('click', async () => {
-      authButton.disabled = true;
-      status.textContent = 'Ожидаем подтверждения ВКонтакте...';
+        <div class="service">
+          <div class="emoji">🪑</div>
+          <h3>Сборка мебели</h3>
+          <p>Шкафы, комоды, кровати и другая мебель.</p>
+        </div>
 
-      try {
-        const result = await vkBridge.send('VKWebAppGetAuthToken', {
-          app_id: APP_ID,
-          scope: 'wall'
-        });
+        <div class="service">
+          <div class="emoji">🛠️</div>
+          <h3>Мелкий ремонт</h3>
+          <p>Полки, карнизы, двери и разные домашние мелочи.</p>
+        </div>
 
-        accessToken = result.access_token;
+        <div class="service">
+          <div class="emoji">📺</div>
+          <h3>Монтаж техники</h3>
+          <p>Установка телевизоров, кронштейнов и бытовой техники.</p>
+        </div>
 
-        if (!accessToken) {
-          throw new Error('Токен не получен');
-        }
+        <div class="service">
+          <div class="emoji">🏠</div>
+          <h3>Отделочные работы</h3>
+          <p>Обои, покраска, ламинат и другие работы по дому.</p>
+        </div>
+      </div>
+    </section>
 
-        copyButton.disabled = false;
-        status.textContent =
-          'Авторизация выполнена. Полученный доступ: ' +
-          (result.scope || 'не указан') +
-          '. Нажми «Скопировать токен».';
+    <section>
+      <div class="about">
+        <h2>Порядок начинается с мелочей</h2>
+        <p>
+          Не откладывайте домашние дела на потом.
+          Расскажите, что нужно сделать, и обсудим вашу задачу.
+          Работаем с бытовыми задачами в Липецке.
+        </p>
+      </div>
+    </section>
 
-      } catch (error) {
-        accessToken = null;
-        copyButton.disabled = true;
-        status.textContent =
-          'Не удалось получить доступ. Проверь разрешения приложения и попробуй ещё раз.';
-      } finally {
-        authButton.disabled = false;
-      }
-    });
+    <section class="contact">
+      <h2>Нужен мастер?</h2>
+      <p>Напишите нам и расскажите, какая помощь требуется.</p>
+      <a class="button" href="https://vk.com/lip_mnch" target="_blank" rel="noopener">
+        💬 Связаться ВКонтакте
+      </a>
+    </section>
+  </main>
 
-    copyButton.addEventListener('click', async () => {
-  if (!accessToken) return;
-
-  const area = document.createElement('textarea');
-  area.value = accessToken;
-  area.readOnly = true;
-  area.style.width = '100%';
-  area.style.height = '100px';
-  area.style.marginTop = '15px';
-
-  document.body.appendChild(area);
-  area.focus();
-  area.select();
-
-  try {
-    const copied = document.execCommand('copy');
-
-    if (copied) {
-      status.textContent = 'Токен скопирован. Не отправляй его никому.';
-    } else {
-      status.textContent =
-        'Выдели текст ниже и скопируй его вручную.';
-    }
-  } catch {
-    status.textContent =
-      'Выдели текст ниже и скопируй его вручную.';
-  }
-});
-  </script>
+  <footer>
+    © Твой мастер · Липецк<br>
+    Хорошего настроения и счастливого Нового года! 🎄
+  </footer>
 </body>
 </html>

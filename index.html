@@ -1,278 +1,230 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10243a">
-  <meta name="description" content="Твой мастер — бытовой ремонт в Липецке. Сантехника, электрика, сборка мебели и помощь по дому.">
-  <title>Твой мастер — Липецк | Мастер на час</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f7">
+  <meta name="description" content="Твой мастер — бытовой ремонт в Липецке. Подключим, повесим, соберём, починим.">
+  <title>Твой мастер — Липецк</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --orange: #f36b21;
+      --orange-dark: #d95512;
+      --ink: #202326;
+      --muted: #687078;
+      --line: #e4e7e9;
+      --paper: #ffffff;
+      --soft: #f3f5f6;
     }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: Arial, sans-serif;
-      color: #fff;
-      background: #10243a;
-      line-height: 1.6;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
     }
-
-    .snow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      opacity: .5;
-      background-image:
-        radial-gradient(3px 3px at 20px 30px, white, transparent),
-        radial-gradient(2px 2px at 80px 120px, white, transparent),
-        radial-gradient(3px 3px at 150px 70px, white, transparent),
-        radial-gradient(2px 2px at 220px 180px, white, transparent);
-      background-size: 250px 250px;
-      animation: snow 12s linear infinite;
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
     }
-
-    @keyframes snow {
-      from { background-position: 0 0; }
-      to { background-position: 0 250px; }
-    }
-
-    header {
-      padding: 24px 20px;
-      text-align: center;
-      background: #0b1b2c;
-      border-bottom: 1px solid #d6b66b;
-    }
-
-    .logo {
-      color: #f2d48a;
-      font-size: 25px;
-      font-weight: bold;
-    }
-
-    header p {
-      color: #cbd6e1;
-      font-size: 14px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { width: 54px; height: 54px; object-fit: contain; }
+    .brand-name { font-weight: 800; font-size: 19px; line-height: 1.05; letter-spacing: -.4px; }
+    .brand-name small { display: block; margin-top: 5px; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 1.2px; }
+    .top-note { color: var(--muted); font-size: 14px; }
+    .top-note strong { color: var(--ink); }
     .hero {
-      text-align: center;
-      padding: 85px 20px 75px;
-      background:
-        radial-gradient(ellipse at top, #315575, transparent 65%),
-        linear-gradient(160deg, #10243a, #173b55);
+      min-height: 520px; display: flex; align-items: center;
+      position: relative; overflow: hidden; background: #e9edef;
+      border-radius: 4px;
     }
-
-    .hero .greeting {
-      color: #f2d48a;
-      font-size: 17px;
-      margin-bottom: 15px;
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.82) 35%, rgba(255,255,255,.08) 72%);
+      z-index: 1;
     }
-
-    h1 {
-      font-size: clamp(36px, 7vw, 58px);
-      line-height: 1.15;
-      margin-bottom: 20px;
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: url("cover.webp"); background-size: cover;
+      background-position: center 43%; opacity: 1;
     }
-
-    .hero p {
-      max-width: 600px;
-      margin: 0 auto 30px;
-      color: #dce6ef;
-      font-size: 18px;
+    .hero-content { position: relative; z-index: 2; width: min(560px, 58%); padding: 66px 0 66px 7%; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--orange-dark); font-size: 13px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 1.6px; margin-bottom: 18px;
     }
-
-    .button {
-      display: inline-block;
-      padding: 15px 28px;
-      border-radius: 30px;
-      background: #e7c779;
-      color: #17283a;
-      text-decoration: none;
-      font-weight: bold;
-      transition: .2s;
+    .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--orange); }
+    h1 { margin: 0; font-size: clamp(38px, 5vw, 64px); line-height: 1.02; letter-spacing: -2.4px; }
+    h1 span { color: var(--orange); }
+    .hero p { max-width: 430px; margin: 22px 0 28px; color: #4e555b; font-size: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 52px; padding: 0 25px; border-radius: 4px;
+      background: var(--orange); color: #fff; font-weight: 800;
+      text-decoration: none; box-shadow: 0 8px 22px rgba(243,107,33,.2);
+      transition: .2s ease;
     }
-
-    .button:hover {
-      background: #f7dfa1;
-      transform: translateY(-2px);
+    .btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .hero-caption { margin-top: 16px; color: #697078; font-size: 12px; }
+    .trust-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line); border-top: 0;
+      margin-bottom: 76px;
     }
-
-    section {
-      max-width: 1050px;
-      margin: auto;
-      padding: 65px 20px;
-    }
-
-    h2 {
-      text-align: center;
-      font-size: 30px;
-      margin-bottom: 35px;
-      color: #f2d48a;
-    }
-
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-
+    .trust-item { padding: 20px 24px; text-align: center; font-size: 14px; font-weight: 700; }
+    .trust-item + .trust-item { border-left: 1px solid var(--line); }
+    .trust-item span { display: block; color: var(--orange); font-size: 12px; font-weight: 800; letter-spacing: 1px; margin-bottom: 4px; }
+    section { padding: 0 0 78px; }
+    .section-head { text-align: center; margin: 0 auto 34px; max-width: 650px; }
+    .section-kicker { color: var(--orange-dark); font-size: 12px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+    h2 { margin: 8px 0 10px; font-size: clamp(29px, 4vw, 40px); line-height: 1.12; letter-spacing: -1px; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .service {
-      padding: 25px;
-      background: #1b3852;
-      border: 1px solid #38536b;
-      border-radius: 16px;
-      text-align: center;
+      padding: 26px; min-height: 190px; background: #fff;
+      border: 1px solid var(--line); border-radius: 5px;
+      transition: .2s ease;
     }
-
-    .service .emoji {
-      font-size: 36px;
-      margin-bottom: 10px;
+    .service:hover { border-color: #f4a477; box-shadow: 0 12px 30px rgba(25,35,45,.07); transform: translateY(-3px); }
+    .service-icon {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      background: #fff1e9; color: var(--orange-dark); border-radius: 5px;
+      font-size: 23px; margin-bottom: 17px;
     }
-
-    .service h3 {
-      color: #f2d48a;
-      margin-bottom: 8px;
+    .service h3 { margin: 0 0 8px; font-size: 18px; }
+    .service p { margin: 0; color: var(--muted); font-size: 14px; }
+    .how {
+      background: var(--soft); padding: 65px 0 70px; margin-bottom: 75px;
+      border-top: 1px solid #e9ecee; border-bottom: 1px solid #e9ecee;
     }
-
-    .service p {
-      color: #d0dce7;
-      font-size: 14px;
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .step { display: flex; gap: 15px; }
+    .num {
+      flex: 0 0 42px; height: 42px; display: grid; place-items: center;
+      background: var(--orange); color: white; font-weight: 800; border-radius: 50%;
     }
-
-    .about {
-      text-align: center;
-      background: #0b1b2c;
-      border-radius: 20px;
-      padding: 35px 25px;
-    }
-
-    .about p {
-      max-width: 650px;
-      margin: auto;
-      color: #d0dce7;
-    }
-
+    .step h3 { margin: 1px 0 5px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
     .contact {
-      text-align: center;
+      display: flex; align-items: center; justify-content: space-between; gap: 25px;
+      padding: 34px 38px; background: #22272b; color: white; border-radius: 5px;
     }
-
-    .contact p {
-      margin-bottom: 25px;
-      color: #d0dce7;
+    .contact h2 { margin: 0 0 8px; font-size: 29px; }
+    .contact p { margin: 0; color: #c4cbd0; }
+    footer { margin-top: 75px; background: #202326; color: #c4cbd0; padding: 27px 0; font-size: 13px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .footer-brand { color: white; font-weight: 800; }
+    @media (max-width: 800px) {
+      .hero { min-height: 540px; }
+      .hero::before { background: linear-gradient(90deg, rgba(255,255,255,.96), rgba(255,255,255,.78) 58%, rgba(255,255,255,.24)); }
+      .hero-content { width: 75%; padding-left: 6%; }
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; gap: 20px; }
     }
-
-    footer {
-      text-align: center;
-      padding: 25px 15px;
-      color: #aebdca;
-      background: #091725;
-      font-size: 13px;
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        padding: 65px 18px;
-      }
-
-      section {
-        padding: 45px 18px;
-      }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1160px); }
+      .topbar { height: 68px; }
+      .brand img { width: 46px; height: 46px; }
+      .brand-name { font-size: 16px; }
+      .top-note { display: none; }
+      .hero { min-height: 570px; align-items: flex-end; }
+      .hero::after { background-position: 58% center; }
+      .hero::before { background: linear-gradient(0deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.93) 42%, rgba(255,255,255,.08) 100%); }
+      .hero-content { width: 100%; padding: 260px 22px 34px; }
+      h1 { font-size: 42px; letter-spacing: -1.7px; }
+      .hero p { font-size: 16px; margin: 15px 0 20px; }
+      .trust-row { grid-template-columns: 1fr; margin-bottom: 58px; }
+      .trust-item { padding: 13px; }
+      .trust-item + .trust-item { border-left: 0; border-top: 1px solid var(--line); }
+      section { padding-bottom: 58px; }
+      .services { grid-template-columns: 1fr; gap: 12px; }
+      .service { min-height: 0; padding: 21px; }
+      .how { padding: 52px 0; margin-bottom: 58px; }
+      .contact { align-items: flex-start; flex-direction: column; padding: 27px 22px; }
+      .contact h2 { font-size: 26px; }
+      .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
-
 <body>
-  <div class="snow"></div>
-
-  <header>
-    <div class="logo">🎄 ТВОЙ МАСТЕР</div>
-    <p>Мастер на час · Липецк</p>
-  </header>
-
-  <main>
-    <div class="hero">
-      <div class="greeting">✨ С наступающим Новым годом! ✨</div>
-      <h1>Домашние дела?<br>Поможем решить!</h1>
-      <p>
-        Бытовой ремонт, установка и помощь по дому.
-        Когда нужен мастер — вы знаете, куда обратиться.
-      </p>
-      <a class="button" href="https://vk.com/lip_mnch" target="_blank" rel="noopener">
-        Написать мастеру
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <img src="logo.webp" alt="Логотип Твой мастер">
+        <span class="brand-name">ТВОЙ МАСТЕР<small>ЛИПЕЦК · МАСТЕР НА ЧАС</small></span>
       </a>
-    </div>
+      <div class="top-note"><strong>Липецк</strong> · Работаем без выходных</div>
+    </header>
 
-    <section>
-      <h2>Чем можем помочь?</h2>
-
-      <div class="services">
-        <div class="service">
-          <div class="emoji">🔧</div>
-          <h3>Сантехника</h3>
-          <p>Смесители, краны, раковины, устранение протечек и засоров.</p>
-        </div>
-
-        <div class="service">
-          <div class="emoji">💡</div>
-          <h3>Электрика</h3>
-          <p>Розетки, выключатели, светильники и другие электромонтажные работы.</p>
-        </div>
-
-        <div class="service">
-          <div class="emoji">🪑</div>
-          <h3>Сборка мебели</h3>
-          <p>Шкафы, комоды, кровати и другая мебель.</p>
-        </div>
-
-        <div class="service">
-          <div class="emoji">🛠️</div>
-          <h3>Мелкий ремонт</h3>
-          <p>Полки, карнизы, двери и разные домашние мелочи.</p>
-        </div>
-
-        <div class="service">
-          <div class="emoji">📺</div>
-          <h3>Монтаж техники</h3>
-          <p>Установка телевизоров, кронштейнов и бытовой техники.</p>
-        </div>
-
-        <div class="service">
-          <div class="emoji">🏠</div>
-          <h3>Отделочные работы</h3>
-          <p>Обои, покраска, ламинат и другие работы по дому.</p>
+    <main>
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">Мастер на час · Липецк</div>
+          <h1>Подключим.<br><span>Повесим.</span><br>Соберём. Починим.</h1>
+          <p>Помощь по дому и мелкий бытовой ремонт. Расскажите, что нужно сделать — обсудим вашу задачу.</p>
+          <a class="btn" href="https://vk.com/lip_mnch" target="_blank" rel="noopener">Обсудить задачу&nbsp; →</a>
+          <div class="hero-caption">Связь через сообщество ВКонтакте</div>
         </div>
       </div>
-    </section>
 
-    <section>
-      <div class="about">
-        <h2>Порядок начинается с мелочей</h2>
-        <p>
-          Не откладывайте домашние дела на потом.
-          Расскажите, что нужно сделать, и обсудим вашу задачу.
-          Работаем с бытовыми задачами в Липецке.
-        </p>
+      <div class="trust-row">
+        <div class="trust-item"><span>01 / ГОРОД</span>Липецк и рядом</div>
+        <div class="trust-item"><span>02 / ЗАДАЧИ</span>От мелочей до установки</div>
+        <div class="trust-item"><span>03 / СВЯЗЬ</span>Обсудим работу заранее</div>
       </div>
-    </section>
 
-    <section class="contact">
-      <h2>Нужен мастер?</h2>
-      <p>Напишите нам и расскажите, какая помощь требуется.</p>
-      <a class="button" href="https://vk.com/lip_mnch" target="_blank" rel="noopener">
-        💬 Связаться ВКонтакте
-      </a>
-    </section>
-  </main>
+      <section>
+        <div class="section-head">
+          <div class="section-kicker">Чем поможем</div>
+          <h2>Работа по дому — без лишних хлопот</h2>
+          <p>Основные направления бытового ремонта и помощи по дому.</p>
+        </div>
+        <div class="services">
+          <article class="service"><div class="service-icon">⌁</div><h3>Сантехника</h3><p>Смесители, краны, раковины, устранение протечек и засоров.</p></article>
+          <article class="service"><div class="service-icon">ϟ</div><h3>Электрика</h3><p>Розетки, выключатели, светильники и подключение техники.</p></article>
+          <article class="service"><div class="service-icon">▦</div><h3>Сборка мебели</h3><p>Шкафы, комоды, кровати и другая корпусная мебель.</p></article>
+          <article class="service"><div class="service-icon">⌂</div><h3>Мелкий ремонт</h3><p>Полки, карнизы, двери, плинтусы и домашние мелочи.</p></article>
+          <article class="service"><div class="service-icon">▣</div><h3>Монтаж техники</h3><p>Кронштейны, телевизоры, вытяжки и бытовая техника.</p></article>
+          <article class="service"><div class="service-icon">▤</div><h3>Отделочные работы</h3><p>Обои, покраска, ламинат и другие работы по дому.</p></article>
+        </div>
+      </section>
+
+      <div class="how">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-kicker">Как это работает</div>
+            <h2>Всего три простых шага</h2>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="num">1</div><div><h3>Расскажите о задаче</h3><p>Напишите, что нужно сделать, и при необходимости приложите фото.</p></div></div>
+            <div class="step"><div class="num">2</div><div><h3>Обсудим детали</h3><p>Уточним объём работы, возможность выполнения и стоимость.</p></div></div>
+            <div class="step"><div class="num">3</div><div><h3>Согласуем время</h3><p>Договоримся о подходящем времени для выполнения работы.</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="contact">
+          <div>
+            <h2>Нужна помощь мастера?</h2>
+            <p>Напишите нам — обсудим вашу задачу.</p>
+          </div>
+          <a class="btn" href="https://vk.com/lip_mnch" target="_blank" rel="noopener">Написать ВКонтакте&nbsp; →</a>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <footer>
-    © Твой мастер · Липецк<br>
-    Хорошего настроения и счастливого Нового года! 🎄
+    <div class="wrap footer-inner">
+      <div class="footer-brand">ТВОЙ МАСТЕР · ЛИПЕЦК</div>
+      <div>Бытовой ремонт и помощь по дому</div>
+    </div>
   </footer>
 </body>
 </html>

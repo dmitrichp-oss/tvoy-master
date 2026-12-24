@@ -1,12 +1,25 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f6f7">
-  <meta name="description" content="Твой мастер — бытовой ремонт в Липецке. Подключим, повесим, соберём, починим.">
-  <title>Твой мастер — Липецк</title>
+    <meta name="yandex-verification" content="dac43c23f6d0b7a7" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f7">
+
+    <title>Мастер на час в Липецке — бытовой ремонт | Твой мастер</title>
+
+    <meta name="description" content="Мастер на час в Липецке. Сантехника, электрика, сборка мебели, мелкий ремонт, монтаж техники и отделочные работы. Обращайтесь — обсудим вашу задачу.">
+
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dmitrichp-oss.github.io/tvoy-master/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Твой мастер — мастер на час в Липецке">
+    <meta property="og:description" content="Бытовой ремонт в Липецке: сантехника, электрика, сборка мебели и помощь по дому.">
+    <meta property="og:url" content="https://dmitrichp-oss.github.io/tvoy-master/">
+    <meta property="og:image" content="https://dmitrichp-oss.github.io/tvoy-master/cover.webp">
+
+    <link rel="icon" type="image/png" href="favicon.png">
   <style>
     :root {
       --orange: #f36b21;
@@ -99,21 +112,83 @@
     .section-head { text-align: center; margin: 0 auto 34px; max-width: 650px; }
     .section-kicker { color: var(--orange-dark); font-size: 12px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
     h2 { margin: 8px 0 10px; font-size: clamp(29px, 4vw, 40px); line-height: 1.12; letter-spacing: -1px; }
+    
+    .service-icon {
+      width: 285px;
+      height: 285px;
+      margin: 0 auto 18px;
+    }
+
+    .service-details {
+        padding: 30px;
+        margin: 24px 0;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        scroll-margin-top: 24px;
+      }
+
+      .service-details h2 {
+        margin-top: 0;
+        color: var(--ink);
+      }
+
+      .service-details ul {
+        padding-left: 22px;
+        line-height: 1.8;
+      }
+
+      .service-details a {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 12px 22px;
+        background: #f07832;
+        color: #fff;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+.service-details a:hover {
+  background: #d96120;
+}
+
+    .service-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
     .section-head p { margin: 0; color: var(--muted); }
     .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .service {
-      padding: 26px; min-height: 190px; background: #fff;
-      border: 1px solid var(--line); border-radius: 5px;
-      transition: .2s ease;
-    }
+        display: block;
+        padding: 26px;
+        min-height: 190px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        transition: .2s ease;
+        color: inherit;
+        text-decoration: none;
+      }
     .service:hover { border-color: #f4a477; box-shadow: 0 12px 30px rgba(25,35,45,.07); transform: translateY(-3px); }
     .service-icon {
-      width: 44px; height: 44px; display: grid; place-items: center;
-      background: #fff1e9; color: var(--orange-dark); border-radius: 5px;
-      font-size: 23px; margin-bottom: 17px;
+      width: 190px;
+      max-width: 100%;
+      height: 190px;
+      margin: 0 auto 16px;
+      background: transparent;
     }
-    .service h3 { margin: 0 0 8px; font-size: 18px; }
-    .service p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .service-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .service h3 { margin: 0 0 8px; font-size: 22px; text-align: center;}
+    .service p { margin: 0; color: var(--muted); font-size: 18px; text-align: center; }
     .how {
       background: var(--soft); padding: 65px 0 70px; margin-bottom: 75px;
       border-top: 1px solid #e9ecee; border-bottom: 1px solid #e9ecee;
@@ -165,6 +240,17 @@
       .contact h2 { font-size: 26px; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
+  .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+}
   </style>
 </head>
 <body>
@@ -184,6 +270,7 @@
       <div class="hero">
         <div class="hero-content">
           <div class="eyebrow">Мастер на час · Липецк</div>
+          <h1 class="visually-hidden">Мастер на час в Липецке — бытовой ремонт и помощь по дому. Муж на час.</h1>
           <!--<h1>Подключим.<br><span>Повесим.</span><br>Соберём. Починим.</h1>-->
           <p>Помощь по дому и мелкий бытовой ремонт. Расскажите, что нужно сделать — обсудим вашу задачу.</p>
           <a class="btn" href="https://vk.com/lip_mnch" target="_blank" rel="noopener">Обсудить задачу&nbsp; →</a>
@@ -192,7 +279,7 @@
       </div>
 
       <div class="trust-row">
-        <div class="trust-item"><span>01 / ГОРОД</span>Липецк и рядом</div>
+        <div class="trust-item"><span>01 / ГОРОД</span>Липецк. Я рядом</div>
         <div class="trust-item"><span>02 / ЗАДАЧИ</span>От мелочей до установки</div>
         <div class="trust-item"><span>03 / СВЯЗЬ</span>Обсудим работу заранее</div>
       </div>
@@ -200,20 +287,120 @@
       <section>
         <div class="section-head">
           <div class="section-kicker">Чем поможем</div>
-          <h2>Работа по дому — без лишних хлопот</h2>
-          <p>Основные направления бытового ремонта и помощи по дому.</p>
+          <h2>Бытовые услуги и ремонт в Липецке</h2>
+          <p>Мастер на час в Липецке: сантехнические и электромонтажные работы, сборка мебели, установка техники и мелкий ремонт по дому.</p>
         </div>
-        <div class="services">
-          <article class="service"><div class="service-icon">⌁</div><h3>Сантехника</h3><p>Смесители, краны, раковины, устранение протечек и засоров.</p></article>
-          <article class="service"><div class="service-icon">ϟ</div><h3>Электрика</h3><p>Розетки, выключатели, светильники и подключение техники.</p></article>
-          <article class="service"><div class="service-icon">▦</div><h3>Сборка мебели</h3><p>Шкафы, комоды, кровати и другая корпусная мебель.</p></article>
-          <article class="service"><div class="service-icon">⌂</div><h3>Мелкий ремонт</h3><p>Полки, карнизы, двери, плинтусы и домашние мелочи.</p></article>
-          <article class="service"><div class="service-icon">▣</div><h3>Монтаж техники</h3><p>Кронштейны, телевизоры, вытяжки и бытовая техника.</p></article>
-          <article class="service"><div class="service-icon">▤</div><h3>Отделочные работы</h3><p>Обои, покраска, ламинат и другие работы по дому.</p></article>
-        </div>
+            <div class="services">
+              <a class="service" href="#santehnika">
+                  <div class="service-icon"><img src="snt.webp" alt="Сантехнические работы в Липецке"></div>
+                  <h3>Сантехника</h3>
+                  <p>Смесители, краны, раковины, устранение протечек и засоров.</p>
+              </a>
+      <a class="service" href="#elektrika">
+        <div class="service-icon"><img src="el.webp" alt="Электромонтажные работы в Липецке"></div>
+        <h3>Электрика</h3>
+        <p>Розетки, выключатели, светильники и подключение техники.</p>
+      </a>
+
+      <a class="service" href="#mebel">
+        <div class="service-icon"><img src="meb.webp" alt="Сборка мебели в Липецке"></div>
+        <h3>Сборка мебели</h3>
+        <p>Шкафы, комоды, кровати и другая корпусная мебель.</p>
+      </a>
+
+      <a class="service" href="#remont">
+        <div class="service-icon"><img src="rem.webp" alt="Мелкий бытовой ремонт в Липецке"></div>
+        <h3>Мелкий ремонт</h3>
+        <p>Полки, карнизы, двери, плинтусы и домашние мелочи.</p>
+      </a>
+
+      <a class="service" href="#montazh">
+        <div class="service-icon"><img src="mon.webp" alt="Установка и монтаж техники в Липецке"></div>
+        <h3>Монтаж техники</h3>
+        <p>Кронштейны, телевизоры, вытяжки и бытовая техника.</p>
+      </a>
+
+      <a class="service" href="#otdelka">
+        <div class="service-icon"><img src="otd.webp" alt="Отделочные работы в Липецке"></div>
+        <h3>Отделочные работы</h3>
+        <p>Обои, покраска, ламинат и другие работы по дому.</p>
+      </a>
+              </div>
       </section>
 
       <div class="how">
+ <section class="service-details" id="santehnika">
+  <h2>Сантехнические работы в Липецке</h2>
+  <p>Помощь с бытовыми сантехническими задачами:</p>
+  <ul>
+    <li>Замена и установка смесителей и кранов.</li>
+    <li>Установка раковин и сифонов.</li>
+    <li>Устранение протечек.</li>
+    <li>Прочистка засоров.</li>
+    <li>Замена и подключение сантехнических элементов.</li>
+  </ul>
+  <a href="https://vk.com/lip_mnch" target="_blank" rel="noopener">Обсудить задачу</a>
+</section>
+
+<section class="service-details" id="elektrika">
+  <h2>Услуги электрика в Липецке</h2>
+  <p>Помощь с небольшими бытовыми электрическими работами:</p>
+  <ul>
+    <li>Установка розеток и выключателей.</li>
+    <li>Замена и подключение светильников.</li>
+    <li>Подключение бытовой техники.</li>
+    <li>Замена неисправных электрических элементов.</li>
+  </ul>
+  <a href="https://vk.com/lip_mnch" target="_blank" rel="noopener">Обсудить задачу</a>
+</section>
+
+<section class="service-details" id="mebel">
+  <h2>Сборка мебели в Липецке</h2>
+  <p>Сборка и установка мебели для дома:</p>
+  <ul>
+    <li>Сборка шкафов и комодов.</li>
+    <li>Сборка кроватей и тумб.</li>
+    <li>Сборка столов и стульев.</li>
+    <li>Регулировка дверей и мебельной фурнитуры.</li>
+  </ul>
+  <a href="https://vk.com/lip_mnch" target="_blank" rel="noopener">Обсудить задачу</a>
+</section>
+
+<section class="service-details" id="remont">
+  <h2>Мелкий бытовой ремонт в Липецке</h2>  
+  <p>Решение различных бытовых задач по дому:</p>
+  <ul>
+    <li>Крепление полок и карнизов.</li>
+    <li>Регулировка дверей.</li>
+    <li>Установка плинтусов.</li>
+    <li>Мелкие работы по дому.</li>
+  </ul>
+  <a href="https://vk.com/lip_mnch" target="_blank" rel="noopener">Обсудить задачу</a>
+</section>
+
+<section class="service-details" id="montazh">
+  <h2>Установка и монтаж техники в Липецке</h2>
+  <p>Установка и крепление бытового оборудования:</p>
+  <ul>
+    <li>Крепление телевизоров и кронштейнов.</li>
+    <li>Установка вытяжек.</li>
+    <li>Монтаж бытовой техники.</li>
+    <li>Подключение оборудования.</li>
+  </ul>
+  <a href="https://vk.com/lip_mnch" target="_blank" rel="noopener">Обсудить задачу</a>
+</section>
+
+<section class="service-details" id="otdelka">
+  <h2>Отделочные работы в Липецке</h2>
+  <p>Небольшие отделочные работы и обновление интерьера:</p>
+  <ul>
+    <li>Поклейка обоев.</li>
+    <li>Покраска стен и поверхностей.</li>
+    <li>Укладка ламината.</li>
+    <li>Другие небольшие отделочные работы.</li>
+  </ul>
+  <a href="https://vk.com/lip_mnch" target="_blank" rel="noopener">Обсудить задачу</a>
+</section>
         <div class="wrap">
           <div class="section-head">
             <div class="section-kicker">Как это работает</div>
@@ -240,10 +427,19 @@
   </div>
 
   <footer>
-    <div class="wrap footer-inner">
-      <div class="footer-brand">ТВОЙ МАСТЕР · ЛИПЕЦК</div>
-      <div>Бытовой ремонт и помощь по дому</div>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">ТВОЙ МАСТЕР · ЛИПЕЦК</div>
+    <div>Мастер на час · Муж на час · Бытовой ремонт</div>
+    <div>Сантехника, электрика, сборка мебели и помощь по дому.</div>
+    <div>
+      Липецк · Работаем без выходных
     </div>
-  </footer>
+    <div>
+      <a href="tel:+79803577584">8 980 357-75-84</a>
+      ·
+      <a href="https://vk.com/lip_mnch" target="_blank" rel="noopener">ВКонтакте</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

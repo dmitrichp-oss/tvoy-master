@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dmitrichp-oss.github.io/tvoy-master/sitemap.xml

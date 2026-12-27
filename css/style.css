@@ -341,7 +341,6 @@
       background: linear-gradient(135deg, #292f34, #3b4248);
       color: #fff;
       border-radius: 18px;
-      border-left: 3px solid var(--orange);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
     .contact-phone {
@@ -491,8 +490,7 @@
   padding: 45px 20px 25px;
   background: linear-gradient(135deg, #22272b, #343b41);
   color: #fff;
-  border-top: 2px solid var(--orange);
-}
+ }
 
 .footer-city {
   color: var(--orange)  ;
@@ -534,4 +532,20 @@
   border-top: 1px solid rgba(255,255,255,.15);
   color: #929ba2;
   font-size: 13px;
+}
+.footer-banner {
+  text-align: center;
+  padding: 24px 20px;
+}
+
+.footer-banner img {
+  display: block;
+  width: 100%;
+  max-width: 1160px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+  border: 2px solid var(--muted);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  filter: saturate(75%);
 }

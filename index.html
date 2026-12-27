@@ -429,6 +429,16 @@
 
   </div>
 </footer>
+<script>
+  const banner = document.querySelector('.footer-banner');
+  const bannerImg = banner.querySelector('img');
 
+  window.addEventListener('scroll', () => {
+    const rect = banner.getBoundingClientRect();
+    const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * 0.25;
+
+  bannerImg.style.transform = `translateY(${offset}px)`;
+  });
+</script>
 </body>
 </html>

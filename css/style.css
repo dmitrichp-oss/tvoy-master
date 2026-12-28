@@ -551,8 +551,9 @@
   filter: saturate(75%);
 }
 @media (max-width: 700px) {
-  .service-details-title span {
-    min-width: 0;
+  .service-details p {
     overflow-wrap: anywhere;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }

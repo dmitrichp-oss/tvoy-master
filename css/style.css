@@ -565,3 +565,7 @@
     box-sizing: border-box;
   }
 }
+.brand:focus,
+.top-phone:focus {
+  outline: none;
+}

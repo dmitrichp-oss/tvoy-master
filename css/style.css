@@ -247,6 +247,11 @@
 @media (max-width: 700px) {
   .service-detail-body {
    display: block;
+  .service-details p {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
   }
 
   .service-details-title span {
@@ -556,12 +561,4 @@
   border: 2px solid var(--muted);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
   filter: saturate(75%);
-}
-
-@media (max-width: 700px) {
-  .service-details p {
-    overflow-wrap: anywhere;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
 }
